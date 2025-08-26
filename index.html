@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Agustina Prieto</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="bg-app with-safe-areas">
+  <!-- Header con hamburguesa -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuToggle" class="menu-toggle" aria-label="Abrir menú">
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+      </button>
+      <div class="brand">
+        <h1 class="app-title">Malla Virtual - Agus</h1>
+        <span class="badge" id="cycleBadge">Ciclo Básico</span>
+      </div>
+    </div>
+    
+    <!-- Stats inline para desktop -->
+    <div class="stats-desktop">
+      <div class="stats-inline">
+        <div class="stat-chip">
+          <span>Créditos</span>
+          <strong id="creditsStat">0 / 0</strong>
+        </div>
+        <div class="stat-chip">
+          <span>Progreso</span>
+          <strong id="progressStat">0%</strong>
+        </div>
+        <div class="stat-chip">
+          <span>Carga semanal</span>
+          <strong id="hoursStat">0 h</strong>
+        </div>
+        <div class="stat-chip">
+          <span>Promedio</span>
+          <strong id="gpaStat">—</strong>
+        </div>
+      </div>
+      <button id="logoutBtn" class="btn subtle">Salir</button>
+    </div>
+  </header>
+
+  <!-- Sidebar / Menu lateral -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <h2 class="sidebar-title">Menú</h2>
+      <button id="sidebarClose" class="btn icon" aria-label="Cerrar menú">✕</button>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <a href="#dashboard" class="nav-item active">
+        <i class="fa-solid fa-chart-line nav-icon"></i>
+        Dashboard
+      </a>
+      <a href="#materias" class="nav-item">
+        <i class="fa-solid fa-book nav-icon"></i>
+        Materias
+      </a>
+      <a href="#agenda" class="nav-item">
+        <i class="fa-regular fa-calendar-days nav-icon"></i>
+        Agenda
+      </a>
+      <a href="#notas" class="nav-item">
+        <i class="fa-solid fa-pen-to-square nav-icon"></i>
+        Notas
+      </a>
+      <a href="#estadisticas" class="nav-item">
+        <i class="fa-solid fa-chart-pie nav-icon"></i>
+        Estadísticas
+      </a>
+    </nav>
+
+    <!-- Stats para móvil -->
+    <div class="sidebar-stats">
+      <h3 class="stats-title">Resumen</h3>
+      <div class="stat-item">
+        <span class="stat-label">Créditos</span>
+        <span class="stat-value" id="sidebarCredits">0 / 0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Progreso</span>
+        <span class="stat-value" id="sidebarProgress">0%</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Carga semanal</span>
+        <span class="stat-value" id="sidebarHours">0 h</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Promedio</span>
+        <span class="stat-value" id="sidebarGPA">—</span>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button id="sidebarLogout" class="btn primary w-full">Cerrar Sesión</button>
+    </div>
+  </aside>
+
+  <!-- Overlay para cerrar sidebar -->
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <!-- Contenido principal -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Dashboard Header -->
+      <section class="dashboard-header">
+        <div class="welcome card">
+          <h2 class="title">Bienvenida Agus <i class="fa-solid fa-heart" style="color: #ff73ba;"></i></h2>
+          <p class="muted">Gestiona tus materias, créditos, horarios, parciales y más.</p>
+        </div>
+        
+        <!-- Quick Stats Cards -->
+        <div class="quick-stats">
+          <div class="quick-stat-card">
+            <div class="quick-stat-icon"><i class="fa-solid fa-bullseye"style="color: #ef5757;""></i></div>
+            <div class="quick-stat-content">
+              <h3 class="quick-stat-value" id="quickProgress">0%</h3>
+              <p class="quick-stat-label">Progreso</p>
+            </div>
+          </div>
+          <div class="quick-stat-card">
+            <div class="quick-stat-icon"><i class="fa-solid fa-star"style="color: #efc757;"></i></div>
+            <div class="quick-stat-content">
+              <h3 class="quick-stat-value" id="quickGPA">—</h3>
+              <p class="quick-stat-label">Promedio</p>
+            </div>
+          </div>
+          <div class="quick-stat-card">
+            <div class="quick-stat-icon"><i class="fa-regular fa-clock"style="color: #626260;"></i></div>
+            <div class="quick-stat-content">
+              <h3 class="quick-stat-value" id="quickHours">0h</h3>
+              <p class="quick-stat-label">Esta semana</p>
+            </div>
+          </div>
+          <div class="quick-stat-card">
+            <div class="quick-stat-icon"><i class="fa-solid fa-book-open"style="color: #ce88e5;"></i></div>
+            <div class="quick-stat-content">
+              <h3 class="quick-stat-value" id="quickCredits">0</h3>
+              <p class="quick-stat-label">Créditos</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filtros / búsqueda -->
+      <section class="filters card">
+        <div class="filters-header">
+          <h3 class="title-sm">Filtros</h3>
+          <button id="resetFilters" class="btn subtle small">Limpiar filtros</button>
+        </div>
+        <div class="filters-grid">
+          <label class="label">Buscar materia
+            <input id="searchInput" class="input" placeholder="Nombre de la materia..." />
+          </label>
+          <label class="label">Ciclo
+            <select id="cycleFilter" class="input">
+              <option value="all">Todos</option>
+              <option value="Basico">Básico</option>
+              <option value="Profundizacion">Profundización</option>
+            </select>
+          </label>
+          <label class="label">Estado
+            <select id="statusFilter" class="input">
+              <option value="all">Todos</option>
+              <option value="inscrita">Inscritas</option>
+              <option value="aprobada">Aprobadas</option>
+              <option value="pendiente">Pendientes</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Malla por semestres -->
+      <section class="semesters-section">
+        <div class="section-header">
+          <h3 class="title-sm">Plan de Estudios</h3>
+          <div class="section-actions">
+            <button id="expandAll" class="btn subtle small">Expandir todo</button>
+            <button id="collapseAll" class="btn subtle small">Colapsar todo</button>
+          </div>
+        </div>
+        <div id="semestersContainer" class="semesters-container"></div>
+      </section>
+
+      <!-- Agenda -->
+      <section class="agenda-section card">
+        <div class="section-header">
+          <h3 class="title-sm">Agenda de Fechas Importantes</h3>
+          <button class="btn primary small" id="addEventBtn">Añadir evento</button>
+        </div>
+        <div class="agenda-content">
+          <ul id="agendaList" class="agenda-list"></ul>
+        </div>
+      </section>
+
+      <!-- Próximos eventos (widget) -->
+      <section class="upcoming-events card">
+        <h3 class="title-sm">Próximos Eventos</h3>
+        <div id="upcomingList" class="upcoming-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-dialog card max-w-lg">
+      <div class="modal-header">
+        <h3 class="title-sm" id="modalTitle">Detalle de la materia</h3>
+        <button class="btn icon" id="modalClose" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn subtle" id="modalCancel">Cerrar</button>
+        <button class="btn primary" id="modalSave">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script>
+    // Inicialización principal de la app (protegida por login)
+    initApp();
+  </script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ingresar | Malla Virtual</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-gradient">
+  <main class="container center min-h-screen with-safe-areas">
+    <section class="card max-w-sm w-full">
+      <!-- Logo/Header -->
+      <div class="login-header">
+        <div class="login-logo">
+          <span class="logo-icon">🎓</span>
+        </div>
+        <h1 class="title">Agustina Prieto - UDELAR</h1>
+        <p class="muted">Inicia sesión para continuar</p>
+      </div>
+
+      <form id="loginForm" class="vstack gap">
+        <label class="label">Email
+          <input type="email" id="email" class="input" placeholder="admin@gmail.com" required />
+        </label>
+        <label class="label">Contraseña
+          <input type="password" id="password" class="input" placeholder="••••••••" required />
+        </label>
+        
+        <!-- Recordar contraseña -->
+        <div class="checkbox-wrapper">
+          <label class="checkbox-label">
+            <input type="checkbox" id="remember" class="checkbox" />
+            <span class="checkmark"></span>
+            Recordar mis datos
+          </label>
+        </div>
+        
+        <button type="submit" class="btn primary w-full">Ingresar</button>
+      </form>
+
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script>
+    // En login.html sólo necesitamos inicializar manejadores del login:
+    initLoginPage();
+    
+    // Auto-llenar campos si están guardados
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedEmail = localStorage.getItem('malla_saved_email');
+      if(savedEmail) {
+        document.getElementById('email').value = savedEmail;
+        document.getElementById('remember').checked = true;
+      }
+    });
+    
+    // Guardar email si está marcado "recordar"
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      const remember = document.getElementById('remember').checked;
+      const email = document.getElementById('email').value;
+      
+      if(remember) {
+        localStorage.setItem('malla_saved_email', email);
+      } else {
+        localStorage.removeItem('malla_saved_email');
+      }
+    });
+  </script>
+
+  <style>
+    /* Estilos específicos del login */
+    .login-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .login-logo {
+      margin-bottom: 1rem;
+    }
+    
+    .logo-icon {
+      font-size: 3rem;
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--primary-600));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .checkbox-wrapper {
+      margin: 0.5rem 0;
+    }
+    
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    
+    .checkbox {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .checkbox:checked {
+      background: linear-gradient(135deg, var(--primary), var(--primary-600));
+      border-color: var(--primary);
+    }
+    
+    .checkbox:checked::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    
+    .demo-info {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: rgba(255,168,217,0.1);
+      border-radius: 12px;
+      text-align: center;
+    }
+    
+    .demo-credentials {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+    
+    .demo-credentials code {
+      background: rgba(255,255,255,0.8);
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+    }
+    
+    .login-links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      gap: 1rem;
+    }
+    
+    .link {
+      color: var(--primary-700);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    
+    .link:hover {
+      color: var(--primary-600);
+      text-decoration: underline;
+    }
+    
+    .login-footer {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+    }
+    
+    .login-footer p {
+      margin: 0;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+    
+    /* Mobile adaptations */
+    @media (max-width: 428px) {
+      .login-header {
+        margin-bottom: 1.5rem;
+      }
+      
+      .logo-icon {
+        font-size: 2.5rem;
+      }
+      
+      .demo-credentials {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .login-links {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+      }
+      
+      .login-footer {
+        position: static;
+        margin-top: 2rem;
+        transform: none;
+      }
+    }
+    
+    /* Animation for login form */
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .card {
+      animation: slideUp 0.6s ease;
+    }
+    
+    /* Loading state for button */
+    .btn.loading {
+      position: relative;
+      color: transparent;
+    }
+    
+    .btn.loading::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top: 2px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+  </style>
+</body>
+</html>
